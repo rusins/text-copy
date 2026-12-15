@@ -12,13 +12,13 @@ const TEXT_PATH  = '/tmp/text-copy/text.txt';
 
 const TextCopyButton = GObject.registerClass(
 class TextCopyButton extends PanelMenu.Button {
-    _init(settings) {
+    _init(settings, iconPath) {
         super._init(0.0, 'Text Copy', true);
         this._settings = settings;
         this._busy = false;
 
         this.add_child(new St.Icon({
-            icon_name: 'insert-text-frame-symbolic',
+            gicon: Gio.icon_new_for_string(iconPath),
             style_class: 'system-status-icon',
         }));
 
@@ -156,7 +156,7 @@ class TextCopyButton extends PanelMenu.Button {
 export default class TextCopyExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
-        this._button = new TextCopyButton(this._settings);
+        this._button = new TextCopyButton(this._settings, `${this.path}/icons/insert-text-frame-symbolic.svg`);
         Main.panel.addToStatusArea(this.uuid, this._button);
     }
 

@@ -51,3 +51,7 @@ glib-compile-schemas schemas/
 ## Configuration
 
 Open GNOME Extensions preferences to set the OCR language (default: `eng`). Use any language code supported by your installed Tesseract data packages (e.g. `deu`, `fra`, `spa`).
+
+## Credits
+
+The panel icon is `insert-text-frame-symbolic` from the [Breeze icon theme](https://invent.kde.org/frameworks/breeze-icons) (KDE Community), licensed under the LGPL-3.0. See `icons/README.md`.
